@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a1628;
+  font-family: 'Outfit', system-ui, sans-serif;
+  color: #f4f7fb;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: crosshair;
+}
+
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#hud-top {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  flex-wrap: wrap;
+}
+
+.hud-block {
+  background: rgba(8, 20, 36, 0.55);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 0.55rem 0.9rem;
+  min-width: 5.5rem;
+}
+
+.hud-block .label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.hud-block span:last-child {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+#mode-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  background: rgba(180, 90, 50, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 0.4rem 0.95rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+#hint {
+  position: absolute;
+  bottom: 1.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(8, 20, 36, 0.55);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  max-width: 95vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#start-screen,
+#end-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 70% 25%, rgba(255, 140, 70, 0.45), transparent 50%),
+    radial-gradient(ellipse at 20% 80%, rgba(80, 40, 90, 0.5), transparent 55%),
+    linear-gradient(160deg, #1a1030 0%, #4a2040 40%, #c45a35 100%);
+}
+
+#start-screen.hidden,
+#end-screen.hidden {
+  display: none;
+}
+
+.panel {
+  width: min(440px, 92vw);
+  padding: 2rem 1.75rem;
+  background: rgba(6, 18, 32, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  text-align: center;
+}
+
+.panel h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.6rem;
+  background: linear-gradient(120deg, #ffd29a, #ff7a45);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.panel p {
+  opacity: 0.9;
+  line-height: 1.45;
+  margin-bottom: 1rem;
+}
+
+.panel ul {
+  list-style: none;
+  text-align: left;
+  margin: 0 auto 1.1rem;
+  max-width: 320px;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+}
+
+.panel ul strong {
+  color: #ffc08a;
+}
+
+.timer-note {
+  font-size: 0.95rem;
+}
+
+button {
+  pointer-events: auto;
+  cursor: pointer;
+  border: none;
+  border-radius: 999px;
+  padding: 0.75rem 1.8rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2a1408;
+  background: linear-gradient(120deg, #ffd29a, #ff7a45);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 640px) {
+  #hint {
+    font-size: 0.7rem;
+    bottom: 0.7rem;
+  }
+
+  .panel h1 {
+    font-size: 1.9rem;
+  }
+}

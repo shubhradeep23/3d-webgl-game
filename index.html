@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Island Rush — Treasure Run</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+      <div id="hud">
+        <div id="hud-top">
+          <div class="hud-block">
+            <span class="label">Time</span>
+            <span id="timer">5:00</span>
+          </div>
+          <div class="hud-block">
+            <span class="label">Score</span>
+            <span id="score">0</span>
+          </div>
+          <div class="hud-block">
+            <span class="label">Coins</span>
+            <span id="coins">0</span>
+          </div>
+          <div class="hud-block">
+            <span class="label">Artifacts</span>
+            <span id="artifacts">0</span>
+          </div>
+        </div>
+        <div id="mode-badge">Rolling</div>
+        <div id="hint">WASD roll · Mouse look · Drive onto ocean to sail · F fly · E hoverbike · Collect coins &amp; artifacts!</div>
+      </div>
+      <div id="start-screen">
+        <div class="panel">
+          <h1>Island Rush</h1>
+          <p>Explore a tropical island. Collect coins and artifacts before time runs out.</p>
+          <ul>
+            <li><strong>WASD</strong> — roll on land · auto-sail on ocean</li>
+            <li><strong>F</strong> — toggle flight mode</li>
+            <li><strong>E</strong> — mount / dismount hoverbike</li>
+            <li><strong>Space</strong> — jump / climb in flight</li>
+            <li><strong>Shift</strong> — boost · <strong>Ctrl/C</strong> — descend in flight</li>
+          </ul>
+          <p class="timer-note">You have <strong>5 minutes</strong>. Go big — climb for a bird’s-eye view!</p>
+          <button id="start-btn">Start Run</button>
+        </div>
+      </div>
+      <div id="end-screen" class="hidden">
+        <div class="panel">
+          <h1 id="end-title">Time’s Up!</h1>
+          <p id="end-stats"></p>
+          <button id="restart-btn">Play Again</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
